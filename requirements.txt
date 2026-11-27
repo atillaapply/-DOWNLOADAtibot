@@ -1,0 +1,6 @@
+python-telegram-bot>=22.0,<23
+# yt-dlp[default] includes yt-dlp-ejs, which YouTube now needs (together with Deno)
+yt-dlp[default]
+gallery-dl
+# Deno JavaScript runtime (official binary from PyPI), used by yt-dlp for YouTube
+deno>=2.3

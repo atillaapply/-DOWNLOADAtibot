@@ -1,0 +1,7 @@
+# secrets: never upload these to GitHub
+.env
+data/
+cookies*.txt
+
+__pycache__/
+*.pyc
