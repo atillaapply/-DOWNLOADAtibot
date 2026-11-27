@@ -756,7 +756,9 @@ async def post_init(app: Application) -> None:
 
 
 def main() -> None:
-    logging.basicConfig(format="%(asctime)s %(levelname)s %(name)s: %(message)s", level=logging.INFO)
+    logging.basicConfig(  # stdout, so Railway doesn't show normal messages as errors
+        stream=sys.stdout, format="%(asctime)s %(levelname)s %(name)s: %(message)s", level=logging.INFO
+    )
     logging.getLogger("httpx").setLevel(logging.WARNING)
 
     if not BOT_TOKEN:
@@ -791,7 +793,7 @@ def main() -> None:
     app.add_handler(MessageHandler(private & filters.Document.ALL, on_document))
     app.add_handler(MessageHandler(private & filters.TEXT & ~filters.COMMAND, on_text))
     app.add_error_handler(on_error)
-    app.run_polling(drop_pending_updates=True)
+    app.run_polling()  # links sent while the bot restarts are still answered
 
 
 if __name__ == "__main__":
